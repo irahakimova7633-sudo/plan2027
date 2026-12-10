@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Планер 2027 Жёлтого клуба</title>
+<meta name="claude:search" content="Новогодний планер на 2027 год для участников Жёлтого клуба: жёлтая гамма, гирлянда, снег и праздничная открытка про 14 дней каникул. Внутри трекер каникул, цифры блога сейчас и через год, цели по сферам, трекер привычек с сеткой года и письмо себе. Похоже на годовой планер, трекер привычек и новогодний ежедневник блогера.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE праздник для своих: тёплый, без давления, рабочий инструмент
+   IDEA новогодний ежедневник клуба с гирляндой и открыткой «14 дней каникул»
+   PICTURE сетка года 2027 под гирляндой; заливается жёлтым по отметкам, каникулы в красной рамке
+   COLOUR жёлтый #FFD60A поле, чёрные чернила, хвойный #0F5B3A опора, красный #E63B2E акцент; ночью графит
+   TYPE Unbounded для заголовков + Manrope для текста
+   LAYOUT жёлтая шапка: заголовок и открытка с бантом, ниже сетка года; затем каникулы, цифры, цели, привычки, письмо; на телефоне в колонку */
+:root{color-scheme:light dark;--y:#FFD60A;--pine:#0F5B3A;--bg:light-dark(#fffdf3,#14130f);--paper:light-dark(#ffffff,#1e1c17);--ink:light-dark(#141210,#f5f1e2);--mute:light-dark(#6b6457,#a9a28f);--line:light-dark(#e8e1c8,#363226);--red:#E63B2E;--cell:light-dark(#f1ecd8,#2a271f);--band:light-dark(#FFD60A,#2a2614);--bandink:light-dark(#141210,#FFE45C);--snow:light-dark(#ffffff,#fff6c8)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5.4vw,56px);font-weight:800}
+h2{font-size:clamp(24px,3vw,34px);font-weight:700;margin-bottom:8px}
+h3{font-size:17px;font-weight:700}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.hero{background:var(--band);color:var(--bandink);position:relative;overflow:hidden;padding-top:clamp(70px,8vw,96px)}
+.garland{position:absolute;top:0;left:0;width:100%;height:64px;pointer-events:none}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:var(--snow);opacity:.85}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.lead{font-size:18px;max-width:34em;margin:14px 0 0}
+.who{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.who input{flex:1 1 200px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.hero input{border-color:color-mix(in srgb,var(--bandink) 30%,transparent)}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+textarea{resize:vertical;min-height:110px}
+.coupon{position:relative;background:var(--paper);color:var(--ink);border-radius:18px;padding:22px 64px 22px 30px;border:2px dashed var(--ink);transform:rotate(-1.5deg)}
+.coupon::before{content:"";position:absolute;top:0;bottom:0;right:22px;width:18px;background:var(--red)}
+.bow{position:absolute;top:-30px;right:-10px;width:78px;height:60px}
+.big{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(56px,9vw,92px);line-height:.9;color:var(--red)}
+.coupon p{margin:8px 0 0}
+.coupon small{display:block;color:var(--mute);margin-top:10px;font-size:13px}
+.yearbox{position:relative;margin-top:clamp(24px,3vw,40px);background:var(--paper);color:var(--ink);border-radius:18px;padding:18px clamp(14px,2vw,24px)}
+.yhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:baseline;margin-bottom:12px}
+.yhead b{font-family:Unbounded,sans-serif;font-size:28px}
+.yr{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;align-items:center;margin:3px 0}
+.yr span{font-size:13px;color:var(--mute)}
+.ds{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:3px}
+.d{aspect-ratio:1;border-radius:3px;background:var(--cell)}
+.d.l1{background:color-mix(in srgb,var(--y) 45%,var(--cell))}
+.d.l2{background:color-mix(in srgb,var(--y) 75%,var(--cell))}
+.d.l3{background:var(--y)}
+.d.hol{box-shadow:inset 0 0 0 1.5px var(--red)}
+.d.x{visibility:hidden}
+.sec{border-bottom:1px solid var(--line)}
+.sub{color:var(--mute);max-width:46em;margin:0 0 22px}
+.quote{background:var(--pine);color:#fff;border-radius:16px;padding:16px 20px;margin:0 0 20px;font-weight:600;max-width:46em}
+.hol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.hd{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.hd .n{font-family:Unbounded,sans-serif;font-weight:700;font-size:18px}
+.hd .dt{font-size:13px;color:var(--mute)}
+.hd.ny{border-color:var(--red)}
+.hb{font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-height:150px;justify-content:space-between}
+.hb .tk{font-weight:700;font-size:15px;line-height:1.3;flex:1}
+.hb .ok{font-size:13px;font-weight:700;color:var(--mute)}
+.hb[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#141210}
+.hb[aria-pressed=true] .dt,.hb[aria-pressed=true] .ok{color:#141210}
+.chk{display:flex;gap:6px;flex-wrap:wrap}
+.pill{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:6px 10px;min-height:36px;font:600 13px Manrope,sans-serif;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#141210}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.num{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.num h3{margin-bottom:12px;font-size:15px}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end}
+.ab label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+.ab .arr{font-family:Unbounded,sans-serif;font-weight:700;color:var(--red);padding-bottom:10px}
+.ab input{font-variant-numeric:tabular-nums}
+.ab .to input{border-color:var(--y);border-width:2px}
+.goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.card h3{margin-bottom:4px}
+.card .hint{font-size:13px;color:var(--mute);margin:0 0 8px}
+.g{display:flex;gap:8px;align-items:center;margin:6px 0}
+.g input[type=text]{min-height:40px;padding:6px 10px}
+.box{appearance:none;flex:none;width:26px;height:26px;min-height:0;padding:0;border-radius:8px;border:2px solid var(--ink);background:var(--paper);cursor:pointer;display:grid;place-content:center}
+.box:checked{background:var(--y);border-color:var(--y)}
+.box:checked::after{content:"";width:11px;height:6px;border:solid #141210;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+.done input[type=text]{text-decoration:line-through;color:var(--mute)}
+.club{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.club label{font-weight:700;display:block;margin-bottom:6px}
+.club textarea{min-height:90px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar select{width:auto}
+.scroll{overflow-x:auto;background:var(--paper);border:1.5px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:4px 2px;text-align:center}
+th{font-size:12px;color:var(--mute);font-weight:600}
+th.we{color:var(--red)}
+td.hn{text-align:left;padding:4px 10px;min-width:190px}
+td.hn input{min-height:38px;padding:6px 8px;font-size:15px}
+td.pc{font-weight:700;padding:0 12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.t{width:26px;height:26px;border-radius:6px;border:1.5px solid var(--line);background:transparent;cursor:pointer;padding:0}
+.t[aria-pressed=true]{background:var(--y);border-color:var(--y)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.letter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:start}
+.letter textarea{min-height:200px;background:var(--paper)}
+.foot{background:var(--pine);color:#fff}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.btn{font:700 15px Manrope,sans-serif;min-height:44px;padding:10px 18px;border-radius:12px;border:2px solid var(--y);background:var(--y);color:#141210;cursor:pointer}
+#msg{font-weight:700}
+@media(max-width:900px){.goals,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.hol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.top,.letter,.club{grid-template-columns:minmax(0,1fr)}.coupon{transform:none}.ds{gap:2px}.yr{grid-template-columns:2.6em minmax(0,1fr)}}
+@media(max-width:460px){.goals,.nums{grid-template-columns:minmax(0,1fr)}.hol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.d{transition:background .3s}.snow i{animation:fall linear infinite}.bulb{animation:tw 2.4s ease-in-out infinite}}
+@keyframes fall{to{transform:translateY(110vh)}}
+@keyframes tw{50%{opacity:.35}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <svg class="garland" id="garland" aria-hidden="true"></svg>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Мой 2027 в Жёлтом клубе</h1>
+      <p class="lead">Каникулы — время для семьи, сна и прогулок. Отдыхай без чувства вины, а в январе вернёшься с планом и командой.</p>
+      <div class="who">
+        <input id="name" type="text" placeholder="Имя" aria-label="Имя">
+        <input id="word" type="text" placeholder="Слово года, например «проявленность»" aria-label="Слово года">
+      </div>
+    </div>
+    <div class="coupon" aria-label="Новогодние каникулы">
+      <svg class="bow" viewBox="0 0 78 60" aria-hidden="true"><path d="M39 30C24 6 4 8 8 24s22 10 31 6Z" fill="#E63B2E"/><path d="M39 30C54 6 74 8 70 24S48 34 39 30Z" fill="#E63B2E"/><path d="M39 30 24 58l8-2 4 4 3-30Z" fill="#b82a20"/><path d="M39 30 54 58l-8-2-4 4-3-30Z" fill="#b82a20"/><circle cx="39" cy="29" r="8" fill="#c9301f"/><path d="M14 20c4-6 12-6 20 4" stroke="#ff8a7d" stroke-width="2" fill="none"/></svg>
+      <div class="big">14</div>
+      <h3>дней новогодних каникул</h3>
+      <p>Время выспаться, побыть с близкими и спокойно подумать, каким будет твой 2027.</p>
+      <small>1–14 января 2027</small>
+    </div>
+  </div>
+  <div class="yearbox">
+    <div class="yhead"><b>2027</b><span id="ystat">Каждая клетка — день года.</span></div>
+    <div id="year"></div>
+  </div>
+</div></header>
+
+<section class="band sec"><div class="wrap">
+  <h2>14 дней каникул: 1–14 января</h2>
+  <p class="sub">Каждый день — одно маленькое дело на 10–15 минут, остальное время отдыхай. Сделала — нажми на карточку, она станет жёлтой.</p>
+  <div class="hol" id="hol"></div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Мои цифры: сейчас и через год</h2>
+  <p class="sub">Запиши, где ты сейчас, и куда хочешь прийти к декабрю 2027. Даже 200 просмотров — нормальная точка старта.</p>
+  <div class="nums" id="nums"></div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Цели на 2027</h2>
+  <div class="quote">Дело не в силе воли. В одиночку бросают через неделю, а в команде доходят до результата.</div>
+  <div class="goals" id="goals"></div>
+  <div class="club">
+    <div class="card"><label for="c1">Зачем я в Жёлтом клубе в 2027</label><textarea id="c1" placeholder="Чтобы не бросить через неделю, как раньше. Команда, разборы, поддержка"></textarea></div>
+    <div class="card"><label for="c2">Куда буду приходить</label><textarea id="c2" placeholder="Эфиры и разборы Айрата, задания клуба"></textarea></div>
+    <div class="card"><label for="c3">Мой кейс к декабрю 2027</label><textarea id="c3" placeholder="Например: со 180 подписчиков до 5 000, запись на месяц вперёд"></textarea></div>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Трекер привычек</h2>
+  <p class="sub">Маленькие шаги, которые реально встроить между работой и детьми. Нажми на клетку дня — она станет жёлтой и появится в сетке года наверху.</p>
+  <div class="bar"><label for="mon"><b>Месяц</b></label><select id="mon"></select></div>
+  <div class="scroll"><table id="trk"></table></div>
+  <p class="note">Красным отмечены выходные. Процент — сколько дней месяца привычка выполнена. Пропустила день — не страшно, просто продолжай.</p>
+</div></section>
+
+<section class="band sec"><div class="wrap letter">
+  <div><h2>Письмо себе в декабрь 2027</h2><p class="sub">Что ты хочешь сказать себе через год? Перечитаешь на следующих каникулах.</p></div>
+  <textarea id="letter" aria-label="Письмо себе" placeholder="Привет! Помнишь, как год назад было страшно включать камеру? Надеюсь, сейчас…"></textarea>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  <div><h3>С наступающим 2027!</h3><p style="margin:4px 0 0">Всё сохраняется в этом браузере. Скопируй план, чтобы сохранить в заметках или отправить в чат Жёлтого клуба.</p></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" id="copy">Скопировать мой план</button><span id="msg" role="status"></span></div>
+</div></footer>
+
+<script>
+{
+const KEY='club-planner-2027';
+const MON=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const MS=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+const WD=['вс','пн','вт','ср','чт','пт','сб'];
+const HOLTASKS=['Загадать три желания на 2027 год','Прогулка без телефона','Посмотреть любимый фильм с близкими','Пересмотреть свои ролики за 2026 и выбрать лучший','Записать 5 идей для роликов','Прогулка: сфотографировать три красивых кадра','Рождество: день с семьёй, без работы','Заполнить «Мои цифры» в этом планере','Записать цели на 2027 в этом планере','Выбрать одну привычку на январь','Прогулка и спокойные мысли о новом годе','Снять пробный ролик для себя, можно не выкладывать','Написать письмо себе в декабрь 2027','Выложить первый ролик 2027 года'];
+const NUMS=[['Подписчики','180','5 000'],['Просмотры на ролик','200','10 000'],['Заявки из блога в месяц','0','15'],['Доход с блога в месяц, ₽','0','100 000']];
+const SPHERES=[
+ ['Блог','что снимаю и как часто',['Первая 1 000 подписчиков','Ролик-залёт','Выкладывать ролик 3 раза в неделю']],
+ ['Клиенты и доход','что блог даёт делу',['Первые заявки из блога','Запись на месяц вперёд','Спокойно называть свою цену']],
+ ['Смелость','что перестану откладывать',['Показать лицо в ролике','Рассказать знакомым про блог','Снимать ролик за 30 минут, без ночного монтажа']],
+ ['Ради чего','во что превращу результат',['Отпуск с семьёй за свой счёт','Закрыть кредит','']]];
+const HAB=['Выложить ролик','','','','',''];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dim=m=>new Date(2027,m+1,0).getDate();
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+S.f=S.f||{};S.hol=S.hol||{};S.hd=S.hd||{};S.g=S.g||{};S.n=S.n||{};S.h=S.h||HAB.slice();S.t=S.t||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* гирлянда и снег */
+const gar=document.getElementById('garland');
+const drawGar=()=>{const W=gar.clientWidth,H=64,n=Math.max(8,Math.round(W/70)),cols=['#E63B2E','#0F5B3A','#ffffff','#E63B2E','#1e6fd9'];let p=`M0 6`,b='';const step=W/n;for(let i=0;i<n;i++){const x0=i*step,x1=x0+step;p+=` Q${x0+step/2} 46 ${x1} 6`;const bx=x0+step/2,by=26;b+=`<line x1="${bx}" y1="${by}" x2="${bx}" y2="${by+6}" stroke="#141210" stroke-width="3"/><ellipse class="bulb" style="animation-delay:${(i%5)*.45}s" cx="${bx}" cy="${by+15}" rx="7" ry="10" fill="${cols[i%5]}" stroke="#141210" stroke-width="1.2"/>`}gar.innerHTML=`<path d="${p}" fill="none" stroke="#141210" stroke-width="2"/>${b}`;gar.setAttribute('viewBox',`0 0 ${W} ${H}`)};
+const garRo=new ResizeObserver(drawGar);garRo.observe(gar);
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+document.getElementById('snow').innerHTML=Array.from({length:36},()=>{const s=3+rnd()*5;return `<i style="left:${(rnd()*100).toFixed(1)}%;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;top:${(rnd()*90).toFixed(1)}%;animation-duration:${(12+rnd()*14).toFixed(1)}s;animation-delay:-${(rnd()*20).toFixed(1)}s"></i>`}).join('');
+
+for(const id of ['name','word','c1','c2','c3','letter']){const el=document.getElementById(id);el.value=S.f[id]||'';el.addEventListener('input',()=>{S.f[id]=el.value;save()})}
+
+/* каникулы */
+const hol=document.getElementById('hol');S.hc=S.hc||{};
+const drawHol=()=>{hol.innerHTML=HOLTASKS.map((task,i)=>{const d=new Date(2027,0,1+i);const on=!!S.hc[i];return `<button class="hd hb${i===0?' ny':''}" data-hc="${i}" aria-pressed="${on}"><span class="dt">${d.getDate()} ${MS[d.getMonth()]}, ${WD[d.getDay()]}</span><span class="tk">${task}</span><span class="ok">${on?'Сделано':'Отметить'}</span></button>`}).join('')};drawHol();
+hol.addEventListener('click',e=>{const b=e.target.closest('[data-hc]');if(!b)return;const i=b.dataset.hc;if(S.hc[i])delete S.hc[i];else S.hc[i]=1;save();drawHol();drawYear()});
+
+
+/* цифры */
+const nums=document.getElementById('nums');
+nums.innerHTML=NUMS.map(([n,a,b],i)=>`<div class="num"><h3>${n}</h3><div class="ab"><div><label for="na${i}">Декабрь 2026</label><input id="na${i}" data-n="a${i}" inputmode="numeric" value="${esc(S.n['a'+i])}" placeholder="${a}"></div><span class="arr" aria-hidden="true">→</span><div class="to"><label for="nb${i}">Декабрь 2027</label><input id="nb${i}" data-n="b${i}" inputmode="numeric" value="${esc(S.n['b'+i])}" placeholder="${b}"></div></div></div>`).join('');
+nums.addEventListener('input',e=>{const k=e.target.dataset.n;if(k){S.n[k]=e.target.value;save()}});
+
+/* цели */
+const goals=document.getElementById('goals');
+goals.innerHTML=SPHERES.map(([n,hint,ex],si)=>`<div class="card"><h3>${n}</h3><p class="hint">${hint}</p>${ex.map((p,gi)=>{const k=si+'-'+gi,v=S.g[k]||{};return `<div class="g${v.d?' done':''}"><input class="box" type="checkbox" id="gc${k}" data-g="${k}" ${v.d?'checked':''} aria-label="Цель выполнена"><input type="text" id="gt${k}" data-g="${k}" value="${esc(v.t??'')}" placeholder="${esc(p||'Своя цель')}" aria-label="Цель: ${n}"></div>`}).join('')}</div>`).join('');
+goals.addEventListener('input',e=>{const t=e.target,k=t.dataset.g;if(!k)return;const v=S.g[k]=S.g[k]||{};if(t.type==='checkbox'){v.d=t.checked;t.parentElement.classList.toggle('done',t.checked)}else v.t=t.value;save()});
+
+/* трекер привычек */
+const mon=document.getElementById('mon'),trk=document.getElementById('trk');
+const now=new Date();let M=now.getFullYear()===2027?now.getMonth():0;
+mon.innerHTML=MON.map((m,i)=>`<option value="${i}">${m} 2027</option>`).join('');mon.value=M;
+const drawTrk=()=>{const n=dim(M);let h='<thead><tr><th style="text-align:left;padding-left:10px">Привычка</th>';for(let d=1;d<=n;d++){const w=new Date(2027,M,d).getDay();h+=`<th class="${w===0||w===6?'we':''}">${d}</th>`}h+='<th>%</th></tr></thead><tbody>';
+S.h.forEach((name,hi)=>{let c=0,r='';for(let d=1;d<=n;d++){const on=!!S.t[`${M}-${d}-${hi}`];if(on)c++;r+=`<td><button class="t" data-d="${d}" data-hi="${hi}" aria-pressed="${on}" aria-label="${d} ${MS[M]}"></button></td>`}
+h+=`<tr><td class="hn"><input type="text" data-hn="${hi}" value="${esc(name)}" placeholder="Своя привычка" aria-label="Привычка ${hi+1}"></td>${r}<td class="pc">${Math.round(c/n*100)}%</td></tr>`});
+trk.innerHTML=h+'</tbody>'};
+mon.addEventListener('change',()=>{M=+mon.value;drawTrk()});
+trk.addEventListener('click',e=>{const b=e.target.closest('.t');if(!b)return;const k=`${M}-${b.dataset.d}-${b.dataset.hi}`;if(S.t[k])delete S.t[k];else S.t[k]=1;save();drawTrk();drawYear()});
+trk.addEventListener('input',e=>{const t=e.target;if(t.dataset.hn!==undefined){S.h[t.dataset.hn]=t.value;save()}});
+
+/* сетка года */
+const year=document.getElementById('year'),ystat=document.getElementById('ystat');
+const drawYear=()=>{let total=0,html='';for(let m=0;m<12;m++){const n=dim(m);let r='';for(let d=1;d<=31;d++){if(d>n){r+='<i class="d x"></i>';continue}let c=0;S.h.forEach((_,hi)=>{if(S.t[`${m}-${d}-${hi}`])c++});if(m===0&&d<=14&&S.hc[d-1])c+=2;if(c)total++;const l=c===0?'':c===1?'l1':c===2?'l2':'l3';r+=`<i class="d ${l}${m===0&&d<=14?' hol':''}" title="${d} ${MS[m]}"></i>`}html+=`<div class="yr"><span>${MS[m]}</span><div class="ds">${r}</div></div>`}year.innerHTML=html;ystat.textContent=total?`Отмечено дней: ${total} из 365. Красная рамка — каникулы.`:'Каждая клетка — день года. Отмечай каникулы и привычки, и год зальётся жёлтым.'};
+
+drawTrk();drawYear();
+
+/* копирование */
+const msg=document.getElementById('msg');
+document.getElementById('copy').addEventListener('click',async()=>{const f=S.f;let t=`МОЙ 2027 В ЖЁЛТОМ КЛУБЕ\n${f.name||''}${f.word?` · слово года: ${f.word}`:''}\n\nКАНИКУЛЫ (1–14 января)\n`;HOLTASKS.forEach((task,i)=>{t+=`${S.hc[i]?'✓':'○'} ${i+1} янв: ${task}\n`});
+t+='\nМОИ ЦИФРЫ (дек 2026 → дек 2027)\n';NUMS.forEach(([n],i)=>{if(S.n['a'+i]||S.n['b'+i])t+=`${n}: ${S.n['a'+i]||'—'} → ${S.n['b'+i]||'—'}\n`});
+t+='\nЦЕЛИ\n';SPHERES.forEach(([n],si)=>{t+=`${n}:\n`;for(let gi=0;gi<3;gi++){const v=S.g[si+'-'+gi];if(v&&v.t)t+=`  ${v.d?'✓':'○'} ${v.t}\n`}});
+t+=`\nЗачем я в клубе: ${f.c1||''}\nКуда буду приходить: ${f.c2||''}\nМой кейс к декабрю: ${f.c3||''}\n\nПРИВЫЧКИ: ${S.h.filter(Boolean).join(', ')}\n\nПИСЬМО СЕБЕ:\n${f.letter||''}\n`;
+try{await navigator.clipboard.writeText(t);msg.textContent='Скопировано'}catch(e){msg.textContent='Не получилось скопировать'}setTimeout(()=>msg.textContent='',2500)});
+}
+</script>
+</body>
+</html>
